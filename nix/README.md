@@ -31,7 +31,7 @@ curl -fsSL https://raw.githubusercontent.com/seino914/dotfiles/main/bootstrap.sh
 3. `~/Dev/seino914` を作成してリポジトリをクローン
 4. `flake.nix` の `username` をそのMacの実際のユーザー名に書き換え
 5. nix-darwinの初回適用（home-manager activationで `.claude/dev-roots` に列挙した作業ディレクトリも作成される。既にあれば何もしない）
-6. AI コーディング CLI（Claude Code・Codex・Cursor・Devin）の導入（常に最新版を使うため、Nix管理ではなく公式インストーラーの自動更新版を採用。未導入のものだけ入れる）
+6. AI コーディング CLI（Claude Code・Codex・Cursor・Devin・Antigravity）の導入（常に最新版を使うため、Nix管理ではなく公式インストーラーの自動更新版を採用。未導入のものだけ入れる）
 
 ユーザー名が書き換わった場合は、適用後に `flake.nix` の差分をコミットしておく。
 

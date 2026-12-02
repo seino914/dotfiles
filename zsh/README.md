@@ -6,7 +6,7 @@ oh-my-zsh + Powerlevel10k を使う zsh の設定。
 
 | ファイル | 役割 | リンク元 |
 | :--- | :--- | :--- |
-| [`.zshrc`](.zshrc) | oh-my-zsh（テーマ powerlevel10k、プラグイン `git`・`z`・`colored-man-pages`・`zsh-autosuggestions`・`zsh-syntax-highlighting`）、`LESS` の `-R -F`、PATH（`~/.local/bin`・grok・Devin・opencode）、`compinit`、direnv フック | `~/.zshrc` |
+| [`.zshrc`](.zshrc) | oh-my-zsh（テーマ powerlevel10k、プラグイン `git`・`z`・`colored-man-pages`・`zsh-autosuggestions`・`zsh-syntax-highlighting`）、`LESS` の `-R -F`、PATH（`~/.local/bin`・opencode）、direnv フック | `~/.zshrc` |
 | [`.p10k.zsh`](.p10k.zsh) | Powerlevel10k のプロンプト設定（rainbow スタイル。Git ブランチ欄の色は末尾の独自設定、Terminal.app のときだけディレクトリ欄の紫を変える設定も末尾） | `~/.p10k.zsh` |
 
 リンクは [`../nix/home.nix`](../nix/home.nix) の `home.file` が張る（書き込み可能リンク。`p10k configure` で書き換えてもリポジトリに入る）。
