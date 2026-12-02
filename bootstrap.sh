@@ -9,7 +9,7 @@
 #   3. ~/Dev/seino914 を作成してリポジトリをクローン（既にあればそのまま使う）
 #   4. flake.nix の username をこのMacの実際のユーザー名に書き換え
 #   5. nix-darwin を初回適用
-#   6. AI コーディング CLI（Claude Code・Codex・Cursor・Devin）を導入（公式インストーラー・自動更新版。あえてNix管理外）
+#   6. AI コーディング CLI（Claude Code・Codex・Cursor・Devin・Antigravity）を導入（公式インストーラー・自動更新版。あえてNix管理外）
 #      取得・実行に失敗した CLI は警告して飛ばし（全体は止めない）、最後に一覧で再掲する
 #
 # 何度実行しても安全（冪等）。途中で失敗したら原因を解消して再実行すればよい。
@@ -62,7 +62,7 @@ fi
 echo "==> 5/6 nix-darwin を適用します（sudoのパスワードを求められます）"
 sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake ".#mac"
 
-echo "==> 6/6 AI コーディング CLI（Claude Code・Codex・Cursor・Devin）を確認"
+echo "==> 6/6 AI コーディング CLI（Claude Code・Codex・Cursor・Devin・Antigravity）を確認"
 # 常に最新版を使うため、いずれも公式インストーラー（自動更新あり）で導入する（Nix管理外）
 FAILED_CLIS="" # 導入できなかった CLI（改行区切り。bash 3.2 の set -u は空配列の展開で落ちるため文字列で持つ）
 
@@ -123,6 +123,19 @@ if ! command -v devin >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/devin" ]; then
   fi
 else
   echo "Devin CLI は既にインストール済みのためスキップします"
+fi
+if ! command -v agy >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/agy" ]; then
+  echo "Antigravity CLI をインストールします"
+  # インストーラーが ~/.zshrc（= zsh/.zshrc）の末尾に足す PATH の行は既存の ~/.local/bin と重複するので、実行前の内容に戻す
+  zshrc_backup="$(mktemp "${TMPDIR:-/tmp}/bootstrap-zshrc.XXXXXX")"
+  cp "$DOTFILES_DIR/zsh/.zshrc" "$zshrc_backup"
+  install_cli "Antigravity CLI" https://antigravity.google/cli/install.sh "" bash
+  if ! cmp -s "$zshrc_backup" "$DOTFILES_DIR/zsh/.zshrc"; then
+    cat "$zshrc_backup" >"$DOTFILES_DIR/zsh/.zshrc"
+  fi
+  rm -f "$zshrc_backup"
+else
+  echo "Antigravity CLI は既にインストール済みのためスキップします"
 fi
 
 if [ -n "$FAILED_CLIS" ]; then

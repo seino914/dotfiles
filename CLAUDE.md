@@ -39,7 +39,7 @@ macOS用の個人dotfiles。ビルド・lint は無く、テストは `.claude/t
 - `home.nix` の `editorUserFiles` から `force = true` を外す — 初回適用で既存実体を置き換えられなくなる
 - `flake.nix` の `username` ハードコードを動的取得にする — flake は純粋評価で環境変数を読めない（`bootstrap.sh` が sed で書き換える）
 - direnv の zsh フックを `programs.direnv.enableZshIntegration` に置き換える — `~/.zshrc` はリンク管理で注入されない（`zsh/.zshrc` に直書き）
-- `claude-code`・Codex・Cursor・Devin の各 CLI を Nix 管理に入れる — 自動更新版の公式インストーラーを採用（`packages.nix` のコメント）
+- `claude-code`・Codex・Cursor・Devin・Antigravity の各 CLI を Nix 管理に入れる — 自動更新版の公式インストーラーを採用（`packages.nix` のコメント）
 - `settings.json` の `pr-mode.sh`・`guard-destructive.sh` の `onFailure: "block"` を外す — 外すとフックが壊れたときに黙って素通りになる（代償と復旧は `.claude/README.md` の「緊急時の復旧」）
 
 ## 編集時に知っておくこと
