@@ -314,7 +314,8 @@
   "language": "japanese",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "high",
+      "autoCompactWindow": 500000
     },
     "claude-fable-5-2": {
       "effortLevel": "high"
